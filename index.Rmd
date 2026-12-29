@@ -13,23 +13,38 @@ output:
 <title>二进制的 110101，怎么算出 53？ · Learn Math in R</title>
 <meta name="description" content="用六个可以切换的二进制位，练习十进制转换，再用 R 代码核对。">
 <link rel="icon" href="computer.webp"><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="study.css"><script defer src="study.js"></script>
+<style id="opening-layout">
+.opening{color:var(--kb-ink,var(--ink));min-width:0}
+.opening>*{min-width:0}
+.opening .emblem{display:block;height:auto;max-width:100%;width:108px;object-fit:contain;margin:0}
+body .opening h1{font:600 clamp(31px,3vw,44px)/1.35 "Lantinghei SC","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:-.025em;color:inherit;text-wrap:balance;margin:0;padding:0}
+.opening h1 em{font-style:normal;color:var(--kb-link,var(--blue))}
+body .opening :is(.kb-lead,.lead){color:var(--kb-muted,var(--muted));font:400 17px/1.8 "PingFang SC",system-ui,sans-serif;max-width:40em;letter-spacing:0;margin:12px 0 0;text-wrap:pretty}
+body .opening :is(.links,.kb-actions){display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin:10px 0 0}
+body .opening :is(.links,.kb-actions)>*{font-size:15px;min-height:44px}
+body .opening :is(.links .primary,.kb-actions .kb-go){background:none;color:var(--kb-link,var(--blue));border-radius:0;font-weight:550;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#7398c7;padding:0}
+.opening :is(.primary,.kb-go):hover{text-decoration-thickness:2px}
+@media(max-width:720px){body .opening h1{font-size:clamp(25px,7.1vw,32px);line-height:1.42}body .opening :is(.kb-lead,.lead){font-size:16px;line-height:1.75;margin-top:9px}body .opening :is(.links,.kb-actions){margin-top:5px;gap:0 16px}body .opening :is(.links,.kb-actions)>*{font-size:14px}}
+
+.opening,#try{max-width:805px;margin:auto}.opening{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:46px 0 26px}.opening .emblem{width:115px}.kicker{margin-bottom:10px}
+#try{display:block;padding:0 0 34px;border:0}#try .intro{margin:0 0 20px}#try h2{font-size:21px}#try .intro p{margin-top:5px}.bit{font-size:18px}.bit button{min-height:95px;font-size:42px;font-weight:550}.equation{font-size:24px;margin:18px 0 22px;justify-content:center}#value{font-size:44px;color:var(--blue)}#try .links{margin-top:8px}#try .primary{color:var(--blue);background:none;padding:0;text-decoration:underline}
+@media(max-width:720px){.opening{padding:25px 0 14px;gap:10px}.opening .emblem{width:72px}.kicker{font-size:14px}#try h2{font-size:18px}#try .intro{margin-bottom:13px}.bit button{min-height:55px;font-size:23px}.bit{font-size:14px}.equation{font-size:16px;margin:10px 0;gap:2px 8px}#value{font-size:26px}#try .links{font-size:14px}}
+@media(max-width:355px){.bits{gap:2px;margin-inline:-3px}.equation{font-size:14px}}
+#restore{min-width:44px}@media(max-width:720px){.opening .emblem{flex:0 0 70px;width:70px}.opening h1{font-size:clamp(22px,6.5vw,29px)}}</style>
 </head><body id="top">
 <a class="skip" href="#try">跳到正文</a>
 <header id="header"><a class="brand" href="index.html" >Learn Math in R</a>
 <nav id="navbar" aria-label="主导航"><a href="#section" id="more">教程</a><a href="https://github.com/fei0810/LearnMathinR" id="forkme_banner">GitHub ↗</a></nav></header>
 <main id="main_content_wrap">
-<section class="hero" id="main_content"><p class="kicker">R 语言里的数学 · 二进制</p><img alt="" src="computer.webp" width="361" height="254">
-<h1>二进制的 <mark>110101</mark>，<br>怎么算出 53？</h1>
-<p class="lead">从最右边数起，每往前一位，权重就翻一倍。把数字为 1 的那几位挑出来，加起它们的权重，就得到了十进制的数。</p>
-<div class="links"><a class="primary" href="#try">试算一遍 <span aria-hidden="true">↓</span></a><a href="binary_in_r.html">阅读完整教程 ↗</a></div></section>
+<section class="opening" id="main_content"><div><p class="kicker">R 语言里的数学 · 二进制</p><h1>二进制的 <mark>110101</mark>，<wbr>怎么算出 53？</h1></div><img class="emblem" alt="" src="computer.webp" width="361" height="254"></section>
 <section class="block split" id="try">
-<div class="intro"><h2>把 8 那一位改成 1，<br>结果会多多少？</h2><p><span id="hint" hidden>每一列上方是权重。点一下数字，就能在 0 和 1 之间切换。</span></p></div>
+<div class="intro"><h2>把 8 那一位改成 1，结果会多多少？</h2><p><span id="hint" hidden>每一列上方是权重。点一下数字，就能在 0 和 1 之间切换。</span></p></div>
 <div>
 <p id="plain">110101 的六个权重依次是 32、16、8、4、2、1。把权重为 8 的一位改为 1，结果就从 53 变成 61。</p>
 <div id="interactive" hidden><div class="bits" role="group" aria-label="六位二进制数"><div class="bit"><span>32</span><button id="bit32" aria-label="权重 32" aria-pressed="true">1</button></div><div class="bit"><span>16</span><button id="bit16" aria-label="权重 16" aria-pressed="true">1</button></div><div class="bit"><span>8</span><button id="bit8" aria-label="权重 8" aria-pressed="false">0</button></div><div class="bit"><span>4</span><button id="bit4" aria-label="权重 4" aria-pressed="true">1</button></div><div class="bit"><span>2</span><button id="bit2" aria-label="权重 2" aria-pressed="false">0</button></div><div class="bit"><span>1</span><button id="bit1" aria-label="权重 1" aria-pressed="true">1</button></div></div></div>
 <div class="equation"><span role="status" aria-atomic="true"><span id="math">32 + 16 + 4 + 1</span> = <strong id="value">53</strong></span><button id="restore" class="link-button" hidden>重置</button></div>
 <div class="code"><code id="snippet">strtoi("110101", base = 2)</code><button id="copy" hidden>复制代码</button></div><p id="feedback" role="status"></p>
-<p class="primer">用 R 的 strtoi() 函数复算。参数 base = 2 表示按二进制读入。</p>
+<p class="primer">用 R 的 strtoi() 函数复算。参数 base = 2 表示按二进制读入。</p><div class="links"><a class="primary" href="#try">回到算式 ↑</a><a href="binary_in_r.html">阅读完整教程 ↗</a></div>
 </div></section>
 <section id="section" class="block split"><div class="intro"><h2>接着读</h2></div>
 <div><h3><a href="binary_in_r.html" id="lesson">二进制的理解与应用 ↗</a></h3>
