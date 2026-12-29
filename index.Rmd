@@ -1,13 +1,40 @@
 ---
-title: "Leanr Math in R"
+title: "Learn Math in R"
+output:
+  html_document:
+    self_contained: false
+    theme: null
+    template: _math-template.html
 ---
 
-通过 R 巩固学习基础数学知识
-
-## 文章列表
-
-1. [二进制的理解与应用](binary_in_r.html)
-
----
-
-更多其它内容请移步博客：[思考问题的熊](https://kaopubear.top)
+```{=html}
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二进制的 110101，怎么算出 53？ · Learn Math in R</title>
+<meta name="description" content="用六个可以切换的二进制位，练习十进制转换，再用 R 代码核对。">
+<link rel="icon" href="computer.webp"><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="study.css"><script defer src="study.js"></script>
+</head><body id="top">
+<a class="skip" href="#try">跳到正文</a>
+<header id="header"><a class="brand" href="index.html" >Learn Math in R</a>
+<nav id="navbar" aria-label="主导航"><a href="#section" id="more">教程</a><a href="https://github.com/fei0810/LearnMathinR" id="forkme_banner">GitHub ↗</a></nav></header>
+<main id="main_content_wrap">
+<section class="hero" id="main_content"><p class="kicker">R 语言里的数学 · 二进制</p><img alt="" src="computer.webp" width="361" height="254">
+<h1>二进制的 <mark>110101</mark>，<br>怎么算出 53？</h1>
+<p class="lead">从最右边数起，每往前一位，权重就翻一倍。把数字为 1 的那几位挑出来，加起它们的权重，就得到了十进制的数。</p>
+<div class="links"><a class="primary" href="#try">试算一遍 <span aria-hidden="true">↓</span></a><a href="binary_in_r.html">阅读完整教程 ↗</a></div></section>
+<section class="block split" id="try">
+<div class="intro"><h2>把 8 那一位改成 1，<br>结果会多多少？</h2><p><span id="hint" hidden>每一列上方是权重。点一下数字，就能在 0 和 1 之间切换。</span></p></div>
+<div>
+<p id="plain">110101 的六个权重依次是 32、16、8、4、2、1。把权重为 8 的一位改为 1，结果就从 53 变成 61。</p>
+<div id="interactive" hidden><div class="bits" role="group" aria-label="六位二进制数"><div class="bit"><span>32</span><button id="bit32" aria-label="权重 32" aria-pressed="true">1</button></div><div class="bit"><span>16</span><button id="bit16" aria-label="权重 16" aria-pressed="true">1</button></div><div class="bit"><span>8</span><button id="bit8" aria-label="权重 8" aria-pressed="false">0</button></div><div class="bit"><span>4</span><button id="bit4" aria-label="权重 4" aria-pressed="true">1</button></div><div class="bit"><span>2</span><button id="bit2" aria-label="权重 2" aria-pressed="false">0</button></div><div class="bit"><span>1</span><button id="bit1" aria-label="权重 1" aria-pressed="true">1</button></div></div></div>
+<div class="equation"><span role="status" aria-atomic="true"><span id="math">32 + 16 + 4 + 1</span> = <strong id="value">53</strong></span><button id="restore" class="link-button" hidden>重置</button></div>
+<div class="code"><code id="snippet">strtoi("110101", base = 2)</code><button id="copy" hidden>复制代码</button></div><p id="feedback" role="status"></p>
+<p class="primer">用 R 的 strtoi() 函数复算。参数 base = 2 表示按二进制读入。</p>
+</div></section>
+<section id="section" class="block split"><div class="intro"><h2>接着读</h2></div>
+<div><h3><a href="binary_in_r.html" id="lesson">二进制的理解与应用 ↗</a></h3>
+<p class="primer">从十进制和二进制的转换开始，继续学习左移、右移和位逻辑运算。</p></div></section>
+</main>
+<footer id="footer"><a href="https://kaopubear.top">思考问题的熊</a><div class="footlinks"><a class="back" href="#top">回到开头 ↑</a></div></footer>
+</body>
+```
